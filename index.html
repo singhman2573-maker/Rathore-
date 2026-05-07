@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeNet - Mansingh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; overflow: hidden; }
+        .page { height: 100vh; display: none; }
+        .active { display: block; }
+        .reel-box { height: calc(100vh - 65px); scroll-snap-align: start; position: relative; background: #111; }
+        .nav { position: fixed; bottom: 0; width: 100%; background: #000; border-top: 1px solid #262626; display: flex; justify-content: space-around; padding: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="page active">
+        <div class="p-4 border-b border-[#262626] flex justify-between items-center">
+            <h1 class="text-xl font-bold italic">VibeNet</h1>
+            <i class="fab fa-facebook-messenger text-xl" onclick="show('chat')"></i>
+        </div>
+        <div class="flex flex-col items-center justify-center mt-20">
+            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-yellow-400 to-purple-600 p-1">
+                <div class="w-full h-full bg-black rounded-full flex items-center justify-center font-bold">MS</div>
+            </div>
+            <h2 class="mt-4 text-xl font-bold">Mansingh Rathore <i class="fas fa-check-circle text-blue-500"></i></h2>
+            <p class="text-gray-400">Dubai Vision 2030 🇦🇪</p>
+            <button onclick="show('reels')" class="mt-10 bg-blue-500 px-8 py-2 rounded-lg font-bold">Open Reels</button>
+        </div>
+    </div>
+
+    <div id="reels" class="page">
+        <div class="overflow-y-scroll h-[90vh] snap-y snap-mandatory">
+            <div class="reel-box flex items-center justify-center snap-start">
+                <img src="https://source.unsplash.com/featured/?dubai,luxury" class="w-full h-full object-cover opacity-50">
+                <div class="absolute bottom-10 left-4"><p class="font-bold">Dubai HQ Project 2030 📈</p></div>
+            </div>
+            <div class="reel-box flex items-center justify-center snap-start">
+                <img src="https://source.unsplash.com/featured/?trading,chart" class="w-full h-full object-cover opacity-50">
+                <div class="absolute bottom-10 left-4"><p class="font-bold">SMC Trading Strategy 📉</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat" class="page">
+        <div class="p-4 border-b border-[#262626] font-bold">Messenger</div>
+        <div id="msgBox" class="p-4 flex flex-col gap-2 h-[75vh] overflow-y-auto"></div>
+        <div class="fixed bottom-16 w-full p-2 flex gap-2">
+            <input id="msgIn" class="flex-1 bg-gray-900 rounded-full px-4 py-2 outline-none" placeholder="Type...">
+            <button onclick="send()" class="text-blue-500 font-bold">Send</button>
+        </div>
+    </div>
+
+    <div class="nav">
+        <i class="fas fa-home" onclick="show('home')"></i>
+        <i class="fas fa-play-circle" onclick="show('reels')"></i>
+        <i class="fas fa-user" onclick="show('home')"></i>
+    </div>
+
+    <script>
+        function show(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+        function send() {
+            let i = document.getElementById('msgIn');
+            if(i.value) {
+                let m = document.createElement('div');
+                m.className = "bg-blue-600 self-end p-2 rounded-lg max-w-[80%]";
+                m.innerText = i.value;
+                document.getElementById('msgBox').appendChild(m);
+                i.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
